@@ -1,62 +1,82 @@
-# 📝 Todo List com Elixir + Phoenix LiveView
+<div align="center">
 
-> 🎥 **Vídeo de apresentação:** [COLE_AQUI_O_LINK](COLE_AQUI_O_LINK)
+# Lista de Tarefas em Elixir/Phoenix LiveView
 
-Aplicação de lista de tarefas em tempo real, com persistência em SQLite e interface
-em daisyUI, construída com o modelo de **estado no servidor** do Phoenix LiveView.
-Trabalho da Unidade 3 (Programação Funcional: Clojure e Elixir).
+Aplicação full-stack de lista de tarefas em tempo real,<br>
+com backend em Elixir, interface reativa em Phoenix LiveView e persistência em SQLite.
 
-## 👥 Integrantes
+![Elixir](https://img.shields.io/badge/ELIXIR-4B275F?style=for-the-badge&logo=elixir&logoColor=white)
+![Erlang/OTP](https://img.shields.io/badge/ERLANG%2FOTP-A90533?style=for-the-badge&logo=erlang&logoColor=white)
+![Phoenix LiveView](https://img.shields.io/badge/PHOENIX_LIVEVIEW-FD4F00?style=for-the-badge&logo=phoenixframework&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLITE-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/TAILWIND_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![daisyUI](https://img.shields.io/badge/DAISYUI-1AD1A5?style=for-the-badge&logo=daisyui&logoColor=white)
+![Git](https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)
 
-- [Nome completo do Aluno 1]
-- [Nome completo do Aluno 2]
+</div>
 
-## 📚 Tutorial de referência
+---
 
-[Como Criar um App Todo List com Elixir e LiveView do Zero](https://lambdageo-edu.github.io/lambdageo-tutorials/elixir/)
+## Sobre o projeto
 
-## ✨ Funcionalidades
+Trabalho da Unidade 3 da disciplina de **Programação Funcional (Clojure e Elixir)**. A aplicação adota o modelo de **estado no servidor** do Phoenix LiveView: a interface é atualizada instantaneamente via WebSocket, sem JavaScript escrito manualmente.
 
-- Criar tarefas com validação (título obrigatório)
-- Listar tarefas persistidas no banco
-- Marcar e desmarcar como concluída
-- Excluir tarefas (com confirmação)
-- Contador de concluídas e mensagens de feedback (flash)
-- Atualização instantânea via WebSocket, sem JavaScript manual
+**Vídeo de apresentação:** [COLE_AQUI_O_LINK](COLE_AQUI_O_LINK)
 
-## 🛠️ Tecnologias
+## Integrantes
+
+- André Moura Lima
+- Arthur Sampaio Pereira
+
+## Funcionalidades
+
+- Criação de tarefas com validação (título obrigatório)
+- Listagem das tarefas persistidas no banco de dados
+- Marcação e desmarcação de tarefas concluídas
+- Exclusão de tarefas com confirmação
+- Contador de tarefas concluídas
+- Mensagens de feedback (flash)
+- Atualização em tempo real via WebSocket
+
+## Tecnologias
 
 | Tecnologia | Uso |
 | --- | --- |
-| Elixir / Erlang OTP | Linguagem e VM (BEAM) |
-| Phoenix 1.8 + LiveView | Framework web e UI reativa |
+| Elixir / Erlang OTP | Linguagem e máquina virtual (BEAM) |
+| Phoenix 1.8 + LiveView | Framework web e interface reativa |
 | Ecto + ecto_sqlite3 | Schema, changesets, migrations e acesso ao banco |
 | SQLite | Banco de dados em arquivo |
 | Tailwind CSS v4 + daisyUI | Estilização e componentes |
 
-## 🧱 Arquitetura
+## Arquitetura
 
 ```
 lib/
 ├── elixir_todo_list/
 │   ├── repo.ex            # Ecto.Repo (SQLite3)
-│   └── task.ex            # Schema + changeset
+│   └── task.ex            # Schema e changeset
 └── elixir_todo_list_web/
-    ├── live/todo_live.ex  # mount, handle_event, render
+    ├── live/todo_live.ex  # mount, handle_event e render
     └── router.ex          # live "/", TodoLive
 ```
 
-- `mount/3`: carrega tarefas com `Repo.all/1` e cria o formulário com `to_form/1`
-- `handle_event/3`: `save_task`, `toggle_complete` e `delete`
-- `Task.changeset/2`: `cast` + `validate_required`
+| Função | Responsabilidade |
+| --- | --- |
+| `mount/3` | Carrega as tarefas com `Repo.all/1` e cria o formulário com `to_form/1` |
+| `handle_event/3` | Trata os eventos `save_task`, `toggle_complete` e `delete` |
+| `Task.changeset/2` | Aplica `cast` e `validate_required` |
 
-## ✅ Pré-requisitos
+## Como executar
 
-- Erlang/OTP 26+ e Elixir 1.17+
+### Pré-requisitos
+
+- Erlang/OTP 26 ou superior
+- Elixir 1.17 ou superior
 - Git
-- Node.js (opcional; os assets usam esbuild e Tailwind standalone)
+- Node.js (opcional, pois os assets usam esbuild e Tailwind standalone)
 
-## 🚀 Como executar
+### Instalação
 
 ```bash
 git clone [URL_DO_REPOSITORIO]
@@ -68,21 +88,27 @@ mix ecto.migrate
 mix phx.server
 ```
 
-Acesse <http://localhost:4000>. Atalho: `mix setup` faz dependências, banco e assets.
+Acesse <http://localhost:4000>.
 
-## 🧪 Testes
+> **Atalho:** o comando `mix setup` instala as dependências, prepara o banco de dados e os assets.
+
+## Testes
 
 ```bash
 mix test
 ```
 
-## 🧠 Principais dificuldades
+## Principais dificuldades
 
-- [Ex.: nomes de módulo derivados do nome da pasta]
-- [Ex.: formulários com `to_form/1` e o formato `%{"task" => ...}`]
-- [Ex.: instalação do Elixir no Windows e configuração do PATH]
-- [Ex.: Ecto com SQLite e arquivos `.db-wal` no `.gitignore`]
+- Compreender os nomes de módulos derivados do nome da pasta do projeto
+- Trabalhar com formulários usando `to_form/1` e o formato `%{"task" => ...}`
+- Instalar o Elixir no Windows e configurar o PATH
+- Usar Ecto com SQLite e incluir os arquivos `.db-wal` no `.gitignore`
 
-## 📄 Licença
+## Referência
 
-Uso acadêmico.
+- [Como Criar um App Todo List com Elixir e LiveView do Zero](https://lambdageo-edu.github.io/lambdageo-tutorials/elixir/)
+
+## Licença
+
+Projeto de uso acadêmico.
