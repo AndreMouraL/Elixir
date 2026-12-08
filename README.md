@@ -22,7 +22,7 @@ com backend em Elixir, interface reativa em Phoenix LiveView e persistência em 
 
 Trabalho da Unidade 3 da disciplina de **Programação Funcional (Clojure e Elixir)**. A aplicação adota o modelo de **estado no servidor** do Phoenix LiveView: a interface é atualizada instantaneamente via WebSocket, sem JavaScript escrito manualmente.
 
-**Vídeo de apresentação:** [COLE_AQUI_O_LINK](COLE_AQUI_O_LINK)
+
 
 ## Integrantes
 
